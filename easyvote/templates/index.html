@@ -1,0 +1,39 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+    EasyVote
+{% endblock title %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% endblock stylesheet %}
+
+
+{% block content %}
+
+    <div class="hero">
+        <img src="{% static 'easyvote/box-and-hand-cartoon.jpg' %}" alt="voting illustration">
+
+        <div class="text">
+            <div class="main">
+                <h1>Welcome to EasyVote!</h1>
+            </div>
+            <p>The online voting system for schools. See who’s running, choose your favorites, and help shape our school. 
+                Voting has never been this easy — or this fun!</p>
+
+            <div class="btn-cont">
+                <a href="{% url 'register' %}">Register now</a>
+
+                {% if user.is_authenticated %}
+                    <p>Hello {{ user.username }}</p>
+                    <a href="{% url 'logout' %}">Logout</a>
+
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+{% endblock content %}

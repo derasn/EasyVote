@@ -1,0 +1,66 @@
+{% extends "master.html" %}
+{% load static %}
+
+
+{% block title %}
+    EasyVote - Homepage
+{% endblock title %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock stylesheet %}
+
+
+{% block content %}
+    <div class="header">
+        <h1>Welcome {{ user.username }}!</h1>
+        <div class="avatar">{{ user.username|first|upper }}</div>
+    </div>
+
+    <div class="all-candidates">
+        <h2>Ongoing Elections - SUG </h2>
+        {% if messages %}
+                    {% for message in messages %}
+                        <p id="message" style= "color:
+                        {% if message.tags == 'error' %}red 
+                        {% elif message.tags == 'success' %}green 
+                        {% else %} black
+                        {% endif %}">{{ message }}</p>
+                    {% endfor %}
+        {% endif %}
+
+        <form method='POST'>
+            {% csrf_token %}
+            {% for position in positions %}
+                <h3 class="position-name">{{ position.name }}</h3>
+
+            <div class="candidates-card">
+                {% for candidate in position.candidates.all %}
+                    <label id="candidate-name">
+                        <input type="radio" name="position_{{position.id}}" value="{{candidate.id}}">
+                        {{ candidate.first_name }} {{ candidate.last_name }}, {{ candidate.department }}
+                        </input>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <hr>
+            {% endfor %}
+
+            <a href="{% url 'thankYou' %}"><button type="submit" onclick="this.textContent='Submitting...'">Submit votes</button></a>
+
+        </form>
+    </div>
+
+    <script>
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('click', function () {
+                if (this.previousChecked) {
+                this.checked = false;
+                }
+                this.previousChecked = this.checked;
+            });
+        });
+    </script>
+
+{% endblock content %}

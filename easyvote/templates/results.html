@@ -1,0 +1,36 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+    EasyVote - Results
+{% endblock title %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'css/results.css' %}">
+{% endblock stylesheet %}
+
+
+{% block content %}
+    <div class="header">
+        <h2>Election Results</h2>        
+    </div>
+    
+    <div class="details">
+        {% for position in data %}
+            <h3 class="position-name">{{ position.position }}</h3>
+
+            <div class="card">
+                {% for result in position.results %}
+                    <p>
+                        {{ result.name }} - {{ result.votes }} votes ({{ result.percentage}}%)
+                    </p>
+                {% endfor %}
+            </div>
+            <hr>
+        {% endfor %}
+
+        <a href="{% url 'logout' %}"><button id="logout">Logout</button></a>
+
+        </div>
+
+{% endblock content %}

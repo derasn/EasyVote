@@ -1,0 +1,18 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+    Thanks for voting
+{% endblock title %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'css/thank_you.css' %}">
+{% endblock stylesheet %}
+
+{% block content %}
+    <div class="card">
+        <h1>Thank you for voting with EasyVote!</h1>
+        <p>{{user.username}}, your vote has been recorded.</p>
+        <a href="{% url 'results' %}"><button>View results</button></a>
+    </div>
+{% endblock content %}

@@ -1,0 +1,43 @@
+{% extends "master.html" %}
+{% load static %}
+
+
+{% block title %}
+    Login to EasyVote
+{% endblock title %}
+
+{% block stylesheet %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock stylesheet %}
+
+
+{% block content %}
+    <form method='POST' action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="login-form">
+            <h2>Welcome Back!</h2>
+            <p id="text">Login to Your EasyVote Account</p>
+
+            {% for message in messages %}
+                <p id="message" style= "color: red" >{{ message }}</p>
+            {% endfor %}
+
+            <div class="login-form2">
+                <label for='username'>Username</label>
+                <input type='text' id='username' name='username' required>
+                <br>
+
+                <label for='password'>Password</label>
+                <input type='password' name='password' id='password' required>
+                <br>
+                
+                <dic class="btn-cont">
+                    <button type='submit'>Login</button>
+                </div>
+                <p>Don't have an account? <a href="{% url 'register' %}">Register here</a></p>
+                <p id="admin"><a href="/admin/">Login as Admin</a></p>
+
+            </div>
+        </div>
+    </form>
+{% endblock content %}

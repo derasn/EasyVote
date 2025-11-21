@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body{
+    background-color: #f3f5f7;
+    font-family: "Poppins", sans-serif;
+}
+
+.header {
+    background-color: #00311F;
+    color: #f3f5f7;
+    margin: 0 auto;
+    padding: 30px 40px;
+    width: 80vw;
+}
+
+h2{
+    font-size: 2em;
+    margin: 30px;
+}
+
+.details{
+    text-align: center;
+}
+
+.position-name{
+    font-size: 1.4em;
+    margin-top: 50px;
+}
+
+.card{
+    font-size: 1em;
+    padding: 18px 25px;
+    width: 30vw;
+    background-color: #A3B18A;
+    border-radius: 20px;
+    margin: 20px auto;
+    border: 1px solid #000700;
+}
+
+hr{
+    width: 90%;
+    border: none;
+    border-top: 3px solid #00311F;
+    margin: 50px auto;
+}
+
+button {
+    background-color: #00311F;
+    padding: 20px 50px;
+    border: 1px solid #00311F;
+    color: #f3f5f7;
+    border-radius: 30px;
+    font-size: 1em;
+    margin: 0 auto 30px;
+}
+
+button:active, button:hover, button:focus{
+    background-color: #000700;
+    color: #f3f5f7;
+    border: 1px solid #f3f5f7;
+    cursor: pointer;
+}
+
+a{
+    text-decoration: none;
+    color: #f3f5f7;
+}
